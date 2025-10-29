@@ -1,0 +1,21 @@
+# Local .terraform directories
+**/.terraform/*
+# .tfstate files
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+staging.tfvars
+*.tf.bak
+sg_main.tf.bak*
+s3_main.tf.orig
+# Crash log files
+crash.log
+# Exclude override files as they are usually used to override resources locally and so don't need to
+# be shared with others.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+*s3_main.tf.orig*
+*acm_main.tf.bak*
+vpc_peering_main.tf.bak1

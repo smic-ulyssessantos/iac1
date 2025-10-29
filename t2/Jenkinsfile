@@ -1,0 +1,9 @@
+@Library('devops-jenkins-shared-library@smic-neo') _
+
+def COLOR_MAP = ['SUCCESS': 'good', 'FAILURE': 'danger', 'UNSTABLE': 'danger', 'ABORTED': 'danger']
+def gitbranch = BRANCH_NAME
+
+TerraformDeployScript(
+    gitbranch:   "${gitbranch}",
+    project_name: "smic-neo-website-terraform"
+)
