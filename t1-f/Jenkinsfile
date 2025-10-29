@@ -1,0 +1,22 @@
+@Library('devops-jenkins-shared-library@smdc-website') _
+
+def COLOR_MAP = ['SUCCESS': 'good', 'FAILURE': 'danger', 'UNSTABLE': 'danger', 'ABORTED': 'danger']
+def gitbranch = BRANCH_NAME
+
+if ( gitbranch == 'main' ) {
+  aws_account = 'smdc-website-prod-iac'
+  env_var_file = 'envs/prod.tfvars'
+} else if ( gitbranch == 'staging') {
+  aws_account = 'smdc-website-nonprod-jenkins-itss-main'
+  env_var_file = 'envs/staging.tfvars'
+} else {
+  aws_account = 'smdc-website-nonprod-jenkins-itss-main'
+  env_var_file = ''
+}
+
+tfPipelineWAF(aws_account:  "${aws_account}",
+           gitbranch:    "${gitbranch}",
+           workspace:    "smdc-nature-terraform-waf-${gitbranch}",
+           env_var_file: "${env_var_file}",
+           tf_directory: ".",
+           project_name: "smdc-nature-terraform-waf")

@@ -1,0 +1,22 @@
+@Library('devops-jenkins-shared-library@dac-hawkeye') _
+
+def COLOR_MAP = ['SUCCESS': 'good', 'FAILURE': 'danger', 'UNSTABLE': 'danger', 'ABORTED': 'danger']
+def gitbranch = BRANCH_NAME
+
+if ( gitbranch == 'prod' ) {
+  env_var_file = 'prod.tfvars'
+  aws_account = 'dac-hawkeye-prod-jenkins-itss-main'
+} else if ( gitbranch == 'develop' ) {
+  env_var_file = 'develop.tfvars'
+  aws_account = 'dac-hawkeye-nonprod-jenkins-itss-main'
+} else {//devops
+  env_var_file = 'devops.tfvars'
+  aws_account = 'dac-hawkeye-nonprod-jenkins-itss-main'
+}
+
+tfPipeline(aws_account:  "${aws_account}",
+           gitbranch:    "${gitbranch}",
+           workspace:    "hawkeye-prod-${gitbranch}",
+           env_var_file: "${env_var_file}",
+           tf_directory: ".",
+           project_name: "dac-hawkeye-terraform-rds")

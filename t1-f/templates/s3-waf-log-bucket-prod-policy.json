@@ -1,0 +1,56 @@
+{
+    "Version": "2012-10-17",
+    "Id": "AWSLogDeliveryWrite20150319",
+    "Statement": [
+        {
+            "Sid": "AWSLogDeliveryWrite",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "delivery.logs.amazonaws.com"
+            },
+            "Action": "s3:PutObject",
+            "Resource": "arn:aws:s3:::aws-waf-logs-smdc-nature-prod/AWSLogs/560539112727/*",
+            "Condition": {
+                "StringEquals": {
+                    "s3:x-amz-acl": "bucket-owner-full-control",
+                    "aws:SourceAccount": "560539112727"
+                },
+                "ArnLike": {
+                    "aws:SourceArn": "arn:aws:logs:ap-southeast-1:560539112727:*"
+                }
+            }
+        },
+        {
+            "Sid": "AWSLogDeliveryAclCheck",
+            "Effect": "Allow",
+            "Principal": {
+                "Service": "delivery.logs.amazonaws.com"
+            },
+            "Action": "s3:GetBucketAcl",
+            "Resource": "arn:aws:s3:::aws-waf-logs-smdc-nature-prod",
+            "Condition": {
+                "StringEquals": {
+                    "aws:SourceAccount": "560539112727"
+                },
+                "ArnLike": {
+                    "aws:SourceArn": "arn:aws:logs:ap-southeast-1:560539112727:*"
+                }
+            }
+        },
+		{ 
+        	"Sid": "GraylogAccessForIngestion", 
+        	"Effect": "Allow", 
+        	"Principal": { 
+            	"AWS": "arn:aws:iam::969612739493:root" 
+        	}, 
+        	"Action": [
+                "s3:Get*",
+            	"s3:List*"
+            ], 
+        	"Resource": [ 
+            	"arn:aws:s3:::aws-waf-logs-smdc-nature-prod/*", 
+            	"arn:aws:s3:::aws-waf-logs-smdc-nature-prod" 
+        	]
+        }
+    ]
+}
